@@ -6,7 +6,8 @@
 # This store's statuses (AGENTS.md). Leave empty to accept any word.
 STATUSES="triage open in-progress review waiting blocked done canceled"
 # Where a dossier may be moved to (SPEC.md, Optional: done dossiers). Empty: never.
-ARCHIVE="archive"
+# This store deletes done dossiers (AGENTS.md), so it has no archive.
+ARCHIVE=""
 
 fail=0
 err() { printf 'dossier: %s\n' "$*" >&2; fail=1; }

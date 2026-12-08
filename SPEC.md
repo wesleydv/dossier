@@ -83,7 +83,7 @@ The body holds the current state and what is left: what the work is, what has be
 
 ### Claims
 
-To take a dossier: pull, set `assignee` to your own name and `status: in-progress`, commit, push. If the push is refused, pull with rebase. A conflict on those lines means someone else claimed it first: drop yours. Then check that `assignee` is still you. Each agent needs a name of its own: two agents with the same name make identical claims, which git merges without a conflict. There are no leases; an old `in-progress` dossier is a stale claim, cleared by hand.
+To take a dossier: pull, set `assignee` to your own name and `status: in-progress`, commit, push. If the push is refused, pull with rebase. A conflict on those lines means someone else claimed it first: drop yours. Then check that `assignee` is still you. Each agent needs a name of its own: two agents with the same name make identical claims, which git merges without a conflict. A dossier `in-progress` with someone else as `assignee` is theirs: leave it alone. There are no leases; an old `in-progress` dossier is a stale claim, cleared by hand.
 
 Push after every change when there is a remote, so others see it.
 

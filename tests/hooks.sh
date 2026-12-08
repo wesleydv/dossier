@@ -36,7 +36,10 @@ t "artifact without frontmatter" ok sh -c 'git add bids/harbor-museum/notes.md &
 t "rename refused" refused sh -c 'git mv call-plumber.md plumber.md && git commit -qm rename'
 git reset -q --hard
 mkdir -p archive
-t "archive allowed" ok sh -c 'git mv new-thing.md archive/new-thing.md && git commit -qm "new-thing: archive" -m "Status: open -> open"'
+t "archive refused by default" refused sh -c 'git mv new-thing.md archive/new-thing.md && git commit -qm "new-thing: archive" -m "Status: open -> open"'
+sed -i.bak 's/^ARCHIVE=""/ARCHIVE="archive"/' hooks/pre-commit && rm hooks/pre-commit.bak
+t "archive allowed when set" ok sh -c 'git commit -qm "new-thing: archive" -m "Status: open -> open"'
+git checkout -q hooks/pre-commit
 sed -i.bak 's/status: open/status: waiting/' call-plumber.md && rm call-plumber.md.bak
 t "status change, no trailer" refused sh -c 'git add call-plumber.md && git commit -qm "call-plumber: wait"'
 t "status change, trailer" ok sh -c 'git commit -qm "call-plumber: wait" -m "Status: open -> waiting"'
