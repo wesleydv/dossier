@@ -1,0 +1,87 @@
+#!/bin/sh
+# dossier commit-msg: a commit that changes a dossier's status says so in a trailer.
+#   Status: open -> waiting
+#   Status: bids/harbor-museum.md review -> done   (path first when a commit changes several)
+# Deleting a dossier needs a trailer from its last status, usually to done or canceled.
+# Turn on once per clone: git config core.hooksPath hooks
+# Advisory: `git commit --no-verify` skips it. POSIX sh, git and awk; nothing to install.
+
+msg=$1
+fail=0
+err() { printf 'dossier: %s\n' "$*" >&2; fail=1; }
+
+# Nothing to compare against before the first commit.
+git rev-parse -q --verify HEAD >/dev/null || exit 0
+
+# The message without comment lines.
+body=$(grep -v '^#' "$msg")
+
+is_dossier() {
+	case "$1" in *.md) ;; *) return 1 ;; esac
+	case "${1##*/}" in README.md | AGENTS.md | CLAUDE.md) return 1 ;; esac
+	dir=$(dirname "$1")
+	while [ "$dir" != . ]; do
+		git cat-file -e "HEAD:$dir.md" 2>/dev/null && return 1
+		git cat-file -e ":$dir.md" 2>/dev/null && return 1
+		dir=$(dirname "$dir")
+	done
+	return 0
+}
+
+# status REV:PATH: the status field of that version of the file.
+status() {
+	git show "$1" 2>/dev/null | awk '
+		{ sub(/\r$/, "") }
+		NR == 1 { if ($0 != "---") exit; next }
+		$0 == "---" { exit }
+		index($0, "status:") == 1 {
+			v = substr($0, 8); gsub(/^[ \t]+|[ \t]+$/, "", v)
+			if (v ~ /^".*"$/ || v ~ /^'\''.*'\''$/) v = substr(v, 2, length(v) - 2)
+			print v; exit
+		}'
+}
+
+# has LINE...: the message has one of these trailer lines exactly.
+has() {
+	for want in "$@"; do
+		printf '%s\n' "$body" | grep -qxF -- "$want" && return 0
+	done
+	return 1
+}
+
+# Every Status trailer must have the right shape.
+bad=$(printf '%s\n' "$body" | grep '^Status:' | grep -Ev '^Status: ([^ ]+ )?[^ ]+ -> [^ ]+$')
+[ -z "$bad" ] || err "'$bad' should look like 'Status: open -> waiting'."
+
+changes=$(git -c core.quotePath=false diff --cached --name-status --no-renames --diff-filter=MD)
+
+old_ifs=$IFS
+IFS='
+'
+for line in $changes; do
+	IFS=$old_ifs
+	kind=$(printf '%s' "$line" | cut -f1)
+	path=$(printf '%s' "$line" | cut -f2)
+	is_dossier "$path" || continue
+	old=$(status "HEAD:$path")
+	[ -n "$old" ] || continue
+	case "$kind" in
+	M)
+		new=$(status ":$path")
+		[ "$old" = "$new" ] && continue
+		has "Status: $old -> $new" "Status: $path $old -> $new" ||
+			err "$path: status changed; add the trailer 'Status: $old -> $new'."
+		;;
+	D)
+		printf '%s\n' "$body" | grep -Eq "^Status: ($path )?$old -> [^ ]+$" ||
+			err "$path: deleted; add the trailer 'Status: $old -> done' (or canceled)."
+		;;
+	esac
+done
+IFS=$old_ifs
+
+if [ "$fail" -ne 0 ]; then
+	echo "dossier: commit refused; see SPEC.md (Commits) and AGENTS.md." >&2
+	exit 1
+fi
+exit 0

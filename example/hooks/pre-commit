@@ -1,0 +1,97 @@
+#!/bin/sh
+# dossier pre-commit: checks the staged dossiers against the spec (SPEC.md, Required).
+# Turn on once per clone: git config core.hooksPath hooks
+# Advisory: `git commit --no-verify` skips it. POSIX sh, git and awk; nothing to install.
+
+# This store's statuses (AGENTS.md). Leave empty to accept any word.
+STATUSES="triage open in-progress review waiting blocked done canceled"
+# Where a dossier may be moved to (SPEC.md, Optional: done dossiers). Empty: never.
+ARCHIVE="archive"
+
+fail=0
+err() { printf 'dossier: %s\n' "$*" >&2; fail=1; }
+
+# is_dossier PATH: a Markdown file that is not README/AGENTS/CLAUDE.md and not in an artifact folder.
+is_dossier() {
+	case "$1" in *.md) ;; *) return 1 ;; esac
+	case "${1##*/}" in README.md | AGENTS.md | CLAUDE.md) return 1 ;; esac
+	dir=$(dirname "$1")
+	while [ "$dir" != . ]; do
+		# An artifact folder is a folder with a dossier of the same name beside it.
+		git cat-file -e ":$dir.md" 2>/dev/null && return 1
+		dir=$(dirname "$dir")
+	done
+	return 0
+}
+
+# frontmatter REV:PATH: the frontmatter lines; fails when there is none.
+frontmatter() {
+	git show "$1" 2>/dev/null | awk '
+		{ sub(/\r$/, "") }
+		NR == 1 { if ($0 != "---") exit; next }
+		$0 == "---" { closed = 1; exit }
+		{ print }
+		END { if (!closed) exit 1 }'
+}
+
+# field NAME: the value of a top-level field in $fm, without quotes.
+field() {
+	printf '%s\n' "$fm" | awk -v k="$1" '
+		index($0, k ":") == 1 {
+			v = substr($0, length(k) + 2); gsub(/^[ \t]+|[ \t]+$/, "", v)
+			if (v ~ /^".*"$/ || v ~ /^'\''.*'\''$/) v = substr(v, 2, length(v) - 2)
+			print v; exit
+		}'
+}
+
+changes=$(git -c core.quotePath=false diff --cached --name-status -M --diff-filter=ACMR)
+
+old_ifs=$IFS
+IFS='
+'
+for line in $changes; do
+	IFS=$old_ifs
+	kind=$(printf '%s' "$line" | cut -f1)
+	path=$(printf '%s' "$line" | cut -f2)
+	case "$kind" in
+	R*)
+		new=$(printf '%s' "$line" | cut -f3)
+		if is_dossier "$path" || is_dossier "$new"; then
+			if [ -z "$ARCHIVE" ] || [ "$new" != "$ARCHIVE/$path" ]; then
+				err "$path: renamed to $new. The path is the ID: never rename a dossier."
+			fi
+		fi
+		path=$new
+		;;
+	esac
+
+	is_dossier "$path" || continue
+
+	if ! fm=$(frontmatter ":$path"); then
+		err "$path: no frontmatter. A dossier starts with --- lines holding title and status."
+		continue
+	fi
+	[ -n "$(field title)" ] || err "$path: no title in the frontmatter."
+	status=$(field status)
+	if [ -z "$status" ]; then
+		err "$path: no status in the frontmatter."
+	elif [ -n "$STATUSES" ]; then
+		case " $STATUSES " in
+		*" $status "*) ;;
+		*) err "$path: status '$status' is not one of: $STATUSES" ;;
+		esac
+	fi
+	for f in due follow_up; do
+		v=$(field "$f")
+		[ -z "$v" ] && continue
+		printf '%s' "$v" | grep -Eq '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' ||
+			err "$path: $f '$v' is not a date like 2026-12-31."
+	done
+done
+IFS=$old_ifs
+
+if [ "$fail" -ne 0 ]; then
+	echo "dossier: commit refused; see SPEC.md and AGENTS.md." >&2
+	exit 1
+fi
+exit 0

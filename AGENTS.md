@@ -4,6 +4,12 @@ dossier is a convention: one git repo of Markdown work items (todos and the arti
 
 Read [docs/design.md](docs/design.md) first: the goal, the research behind it, decisions D1–D8 and the open questions. Don't reopen a decision without a new reason; say so if you have one.
 
+## Layout
+
+- `SPEC.md`: the spec (version 1). `README.md`: the way of working and the name.
+- `example/`: a store to copy, with an opinionated `AGENTS.md`, invented dossiers, `hooks/` and `view` (POSIX sh and awk).
+- `tests/hooks.sh`: tests for the example hooks. Run `tests/hooks.sh sh` and `tests/hooks.sh dash` after changing a hook.
+
 ## Rules
 
 - **This repo is meant to be public.** Nothing from the owner's private projects goes in: no project names, hosts, paths or people. Examples in the spec and the example store are invented. The pre-commit and commit-msg hooks (`.githooks/`, from agent-tools) refuse anything on the owner's denylist; never bypass them with `--no-verify`.

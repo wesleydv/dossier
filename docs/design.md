@@ -61,6 +61,13 @@ Read from primary sources (docs, repos, source code) on 2026-12-08. These projec
 - **D7. No server.** An agent needs only git, and the optional hook script comes with the store; the only thing that goes out is the git remote. No HTTP or MCP endpoint, so no extra attack surface. Someone on dots or Muse typically runs one agent per store, so local hooks are enough.
 - **D8. The name is dossier** (see The name).
 
+Settled 2026-12-09, while writing version 1:
+
+- **D9. A dossier is always a file; its artifacts go in a folder beside it.** `x.md` keeps its files in `x/`, created with the first artifact. The path never changes, so D5 holds, and two agents creating `x.md` still collide. Rejected: always a folder (`x/README.md`, a folder for every one-line todo), and a file that becomes `x/index.md` (a rename, and `x.md` and `x/index.md` would not conflict). Cost: closing a dossier removes two paths.
+- **D10. The spec's form:** one `SPEC.md` with a version number; a store states it in its `AGENTS.md` as `dossier spec: 1`. The example store is `example/`, copied out to start a store; its hooks live in `hooks/`.
+- **D11. Statuses have categories:** `done` and `canceled` are closed, everything else is open; a store with other words says which are closed (after GitLab, see Research).
+- **D12. License: MIT.**
+
 **Rejected, and why:**
 - A separate task database or app (Hermes, OpenClaw): spreads work over stores, no diffable history.
 - Adopting Backlog.md: a tool for code repos, not a convention.
@@ -73,7 +80,7 @@ Read from primary sources (docs, repos, source code) on 2026-12-08. These projec
 
 ## Draft of the spec
 
-The shape agreed so far, not a finished text.
+The shape agreed before writing; the finished text is [SPEC.md](../SPEC.md).
 
 **Required core:**
 - A git repo.
@@ -96,6 +103,5 @@ The shape agreed so far, not a finished text.
 
 ## Open questions
 
-- **File or folder by default** for a dossier: a single file is simplest; a folder is needed once there are artifacts. Can a file become a folder without breaking D5's "never rename"? (`x.md` → `x/index.md` changes the path.)
-- **Publishing:** where the public repo lives, and the license. Not published yet.
-- **The spec's form:** one `SPEC.md` with a version (`format: 1` in a store's `AGENTS.md`?), and how the example store is laid out.
+- **Publishing:** where the public repo lives. Not published yet. (File or folder: D9. The spec's form: D10. License: D12.)
+- **Trailers for many dossiers in one commit:** v1 puts the path first (`Status: <path> a -> b`). Watch whether agents get this right or whether one dossier per commit should become the rule.

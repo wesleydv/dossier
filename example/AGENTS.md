@@ -1,0 +1,78 @@
+# How this store works
+
+dossier spec: 1
+
+This repo holds all of my work as dossiers: one Markdown file per piece of work, its artifacts in a folder with the same name beside it. Read this file before you change anything. Where it is silent, the spec applies.
+
+## Layout
+
+- Dossiers sit at the root, or in a folder per area: `home/`, `bids/`.
+- `bids/harbor-museum.md` keeps its files in `bids/harbor-museum/`. Create that folder when the first artifact appears.
+- `hooks/` and `view` are tooling, not dossiers.
+
+## Statuses
+
+`triage`, `open`, `in-progress`, `review`, `waiting`, `blocked`, `done`, `canceled`; `done` and `canceled` are closed.
+
+- Anything you file on your own (from email, a chat, a meeting) starts in `triage`. Only I move it out of triage.
+- `waiting` needs `waiting_on` and a `follow_up` date. On or after that date, tell me or chase it.
+- `blocked` needs `blocked_by`.
+- When you finish something I have to approve, set `review`. Never send, publish or pay anything without my yes.
+
+## Fields
+
+`title` and `status` always. Use `due`, `follow_up`, `waiting_on`, `priority`, `assignee`, `type` (`task`, `lead`, `bid`), `relates`, `blocked_by` when they apply. Dates are `YYYY-MM-DD`. No `created` or `updated`: git has them.
+
+## Other repos
+
+Refer to their files as `<repo>:<path>`.
+
+| Name | Remote |
+|---|---|
+| `garden-planner` | `git@example.com:me/garden-planner.git` |
+
+## Writing a dossier
+
+- File name: short, lowercase, words joined by `-`, about the work, not the date: `renew-passport.md`.
+- Before creating one, check that it does not exist already. Never rename or move a dossier.
+- The body says what the work is, what has been decided and what is next. Rewrite it as things change; do not append a log. The history is in git.
+
+## Commits
+
+- Commit as yourself: your own `user.name`, for example `claude` or `assistant`.
+- One dossier per commit where you can. Subject: `<path without .md>: <what changed>`.
+- A status change gets a trailer: `Status: open -> waiting`.
+- Pull before you start, push after every commit.
+
+```
+bids/harbor-museum: draft proposal for review
+
+Status: in-progress -> review
+```
+
+## Claiming
+
+Before you work on a dossier: pull, set `assignee: <you>` and `status: in-progress`, commit, push. If the push is refused, `git pull --rebase`; a conflict on those lines means someone else has it, so take your change back and leave it. An `in-progress` dossier with no commits for two weeks is a stale claim: ask me.
+
+## Done
+
+Delete done and canceled dossiers, with their artifact folder, in one commit with the status trailer:
+
+```
+git rm -r renew-passport.md
+git commit -m "renew-passport: done" -m "Status: waiting -> done"
+```
+
+History keeps them: `git log --all -- renew-passport.md` finds one again.
+
+## Sending
+
+When something goes out (a proposal, an application), tag the commit that holds the version that went out: `git tag sent/<name>`, and push the tag.
+
+## Reviews
+
+Reviews use the `review` status on `main`, not branches. Put what I should look at in the body.
+
+## Hooks
+
+`git config core.hooksPath hooks` turns on two checks: `hooks/pre-commit` checks the dossiers against the spec, `hooks/commit-msg` checks the status trailers. Do not skip them with `--no-verify`.

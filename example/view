@@ -1,0 +1,64 @@
+#!/bin/sh
+# What needs attention in this store: overdue, follow-ups, review, triage, work in progress.
+# A convenience for the person, not part of the convention. POSIX sh and awk.
+# Usage: ./view [YYYY-MM-DD]   (the day to look from; default today)
+
+cd "$(dirname "$0")" || exit 1
+today=${1:-$(date +%Y-%m-%d)}
+# This store's closed statuses (AGENTS.md).
+CLOSED="done canceled"
+
+find . -name '*.md' ! -path './.git/*' ! -path './hooks/*' | sed 's|^\./||' | sort |
+	while IFS= read -r f; do
+		case "${f##*/}" in README.md | AGENTS.md | CLAUDE.md) continue ;; esac
+		# Skip artifacts: files in a folder that has a dossier of the same name beside it.
+		d=$(dirname "$f")
+		while [ "$d" != . ] && [ ! -f "$d.md" ]; do d=$(dirname "$d"); done
+		[ "$d" = . ] || continue
+		awk -v path="$f" '
+			{ sub(/\r$/, "") }
+			NR == 1 { if ($0 != "---") exit; next }
+			$0 == "---" { ok = 1; exit }
+			{
+				i = index($0, ":"); if (i == 0) next
+				v = substr($0, i + 1); gsub(/^[ \t]+|[ \t]+$/, "", v)
+				if (v ~ /^".*"$/ || v ~ /^'\''.*'\''$/) v = substr(v, 2, length(v) - 2)
+				gsub(/\t/, " ", v); f[substr($0, 1, i - 1)] = v
+			}
+			END {
+				if (ok) printf "%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n", path, f["status"], f["title"],
+					f["due"], f["follow_up"], f["waiting_on"], f["assignee"], f["blocked_by"]
+			}' "$f"
+	done |
+	awk -F '\t' -v today="$today" -v closed="$CLOSED" '
+		BEGIN { n = split(closed, c, " "); for (i = 1; i <= n; i++) shut[c[i]] = 1 }
+		shut[$2] { next }
+		{
+			path = $1; status = $2; title = $3; due = $4; fu = $5
+			item = sprintf("  %-30s %s", path, title)
+			if (due != "" && due < today) over = over item "  (due " due ")\n"
+			else if (due != "") soon[++ns] = due "\t" item "  (due " due ")"
+			if (fu != "" && fu <= today) follow = follow item "  (waiting on " $6 ", since " fu ")\n"
+			else if (status == "waiting") wait = wait item "  (" $6 "; follow up " fu ")\n"
+			if (status == "review") review = review item "\n"
+			if (status == "triage") triage = triage item "\n"
+			if (status == "in-progress") busy = busy item "  (" $7 ")\n"
+			if (status == "blocked") blocked = blocked item "  (by " $8 ")\n"
+		}
+		function show(head, body) { if (body != "") printf "%s\n%s\n", head, body }
+		END {
+			print "dossier view, " today "\n"
+			show("Overdue", over)
+			show("Follow up now", follow)
+			show("To review", review)
+			show("To triage", triage)
+			show("In progress", busy)
+			show("Waiting", wait)
+			show("Blocked", blocked)
+			if (ns) {
+				# Sort the upcoming due dates (simple insertion sort, any awk).
+				for (i = 2; i <= ns; i++) { x = soon[i]; for (j = i - 1; j >= 1 && soon[j] > x; j--) soon[j + 1] = soon[j]; soon[j + 1] = x }
+				print "Due"
+				for (i = 1; i <= ns; i++) { sub(/^[^\t]*\t/, "", soon[i]); print soon[i] }
+			}
+		}'
