@@ -88,6 +88,16 @@ for line in $changes; do
 			err "$path: $f '$v' is not a date like 2026-12-31."
 	done
 done
+
+# A deleted dossier takes its artifact folder with it; left behind, its files would read as dossiers.
+IFS='
+'
+for path in $(git -c core.quotePath=false diff --cached --name-only -M --diff-filter=D); do
+	IFS=$old_ifs
+	is_dossier "$path" || continue
+	[ -z "$(git ls-files -- "${path%.md}/")" ] ||
+		err "$path: deleted, but ${path%.md}/ is still there. Remove both: git rm -r '${path%.md}'"
+done
 IFS=$old_ifs
 
 if [ "$fail" -ne 0 ]; then

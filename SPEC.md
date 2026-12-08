@@ -13,9 +13,9 @@ A dossier store is a git repo of Markdown files, one per piece of work. Any agen
 ## Required
 
 1. **A store is a git repo.**
-2. **A dossier is one Markdown file**, `<name>.md`, anywhere in the store. Folders may group dossiers (`home/`, `bids/`).
+2. **A dossier is one Markdown file**, `<name>.md`, anywhere in the store. Folders may group dossiers (`home/`, `bids/`); such a folder has no `.md` file of the same name beside it, or it would be an artifact folder.
 3. **Its artifacts go in a folder with the same name beside it:** `bids/harbor-museum.md` keeps its files in `bids/harbor-museum/`. Create the folder when the first artifact appears. Files in an artifact folder are not dossiers.
-4. **The path is the ID. Never rename or move a dossier** (except into an archive, see Optional). Two agents creating the same dossier then get a git conflict instead of two copies.
+4. **The path is the ID. Never rename or move a dossier** (except into an archive, see Optional), and never reuse the path of a deleted one. Two agents creating the same dossier then get a git conflict instead of two copies.
 5. **A dossier starts with YAML frontmatter** holding at least `title` and `status`:
 
    ```markdown
@@ -54,7 +54,7 @@ A store that uses other words should say which ones are closed. Everything else 
 
 ### Fields
 
-All optional. Keep frontmatter flat: `key: value`, lists as `[a, b]`. Dates are `YYYY-MM-DD`.
+All optional. Keep frontmatter flat: `key: value`, lists as `[a, b]`, no comments. Dates are `YYYY-MM-DD`.
 
 | Field | Meaning |
 |---|---|
@@ -67,7 +67,7 @@ All optional. Keep frontmatter flat: `key: value`, lists as `[a, b]`. Dates are 
 | `relates` | Related dossiers. |
 | `blocks` / `blocked_by` | Dossiers this one holds up, or is held up by. Write one side; the other is implied. |
 
-Refer to a dossier by its path from the store root (`bids/harbor-museum.md`). Refer to a file in another repo as `<repo>:<path>` (`garden-planner:docs/roadmap.md`), with `<repo>` a name the store's `AGENTS.md` lists.
+Refer to a dossier by its path from the store root (`bids/harbor-museum.md`). Refer to a file in another repo as `<repo>:<path>` (`garden-planner:docs/roadmap.md`), with `<repo>` a name the store's `AGENTS.md` lists. A link to a path that no longer exists points to a closed dossier; `git log --all -- <path>` finds it.
 
 Leave out what git knows: no `created`, `updated`, `author` or `source`. The commit says who and when.
 
@@ -83,7 +83,7 @@ The body holds the current state and what is left: what the work is, what has be
 
 ### Claims
 
-To take a dossier: pull, set `assignee` and `status: in-progress`, commit, push. If the push is refused, pull with rebase. A conflict on those lines means someone else claimed it first: drop yours. There are no leases; an old `in-progress` dossier is a stale claim, cleared by hand.
+To take a dossier: pull, set `assignee` to your own name and `status: in-progress`, commit, push. If the push is refused, pull with rebase. A conflict on those lines means someone else claimed it first: drop yours. Then check that `assignee` is still you. Each agent needs a name of its own: two agents with the same name make identical claims, which git merges without a conflict. There are no leases; an old `in-progress` dossier is a stale claim, cleared by hand.
 
 Push after every change when there is a remote, so others see it.
 

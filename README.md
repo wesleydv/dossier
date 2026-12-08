@@ -42,14 +42,14 @@ The rest is git:
 - **The path is the ID.** Never rename a dossier; two agents creating the same one get a conflict, not two copies.
 - **The commit author is who did it.** Each agent commits as itself.
 - **History is in the commits, not in the file.** The file says where things stand and what is left; `git log` says how it got there. That keeps what an agent has to read small.
-- **A claim is a commit.** Set `assignee` and `status: in-progress`, commit, push. If someone else pushed a claim first, you get a conflict and back off.
+- **A claim is a commit.** Set `assignee` and `status: in-progress`, commit, push. If someone else pushed a claim first, you get a conflict and back off. That is why each agent commits under a name of its own.
 - **The only thing that goes out is the git remote.** No server, no API, nothing new to secure.
 
 Each store says how it works in its own `AGENTS.md`: which statuses it uses, what happens to done dossiers, whether reviews go on a branch. An agent reads that first. That is how the spec can stay small and optional while each store stays predictable.
 
 ## A day with a dossier store
 
-- You tell your agent "remind me to call the plumber before Friday". It writes `call-plumber.md` with a `due` date and commits it.
+- You tell your agent "remind me to call the plumber before Friday". It writes `call-plumber.md` with a `due` date and commits it. Nothing rings on Friday: the date shows up when an agent or `./view` looks.
 - An agent going through your email finds a request for a quote. It files `bids/harbor-museum.md` with `status: triage`, because you have not accepted it yet.
 - You accept it. The agent drafts a proposal in `bids/harbor-museum/proposal.md` and sets `status: review`.
 - You read it, change a line, and say it can go. The agent tags the commit that went out `sent/harbor-museum`, then closes the dossier by deleting it: gone from the tree, still in the history.
@@ -67,7 +67,7 @@ git add -A && git commit -m "Start my dossier store"
 
 Then edit `AGENTS.md` to your own choices, delete the example dossiers, and give your agent the repo: a path on your machine, or a private remote that a cloud agent can clone.
 
-`./view` shows what is due, waiting, in review and in triage.
+`./view` shows what is due, waiting, in review, in triage and otherwise still open.
 
 ## Status
 

@@ -6,7 +6,7 @@ This repo holds all of my work as dossiers: one Markdown file per piece of work,
 
 ## Layout
 
-- Dossiers sit at the root, or in a folder per area: `home/`, `bids/`.
+- Dossiers sit at the root, or in a folder per area: `home/`, `bids/`. An area folder never has a `.md` file of the same name beside it.
 - `bids/harbor-museum.md` keeps its files in `bids/harbor-museum/`. Create that folder when the first artifact appears.
 - `hooks/` and `view` are tooling, not dossiers.
 
@@ -21,7 +21,9 @@ This repo holds all of my work as dossiers: one Markdown file per piece of work,
 
 ## Fields
 
-`title` and `status` always. Use `due`, `follow_up`, `waiting_on`, `priority`, `assignee`, `type` (`task`, `lead`, `bid`), `relates`, `blocked_by` when they apply. Dates are `YYYY-MM-DD`. No `created` or `updated`: git has them.
+`title` and `status` always. Use `due`, `follow_up`, `waiting_on`, `priority`, `assignee`, `type` (`task`, `lead`, `bid`), `relates`, `blocked_by` when they apply. Dates are `YYYY-MM-DD`. No `created` or `updated`: git has them. No comments in the frontmatter.
+
+A `relates` or `blocked_by` path that no longer exists points to a closed dossier.
 
 ## Other repos
 
@@ -34,12 +36,12 @@ Refer to their files as `<repo>:<path>`.
 ## Writing a dossier
 
 - File name: short, lowercase, words joined by `-`, about the work, not the date: `renew-passport.md`.
-- Before creating one, check that it does not exist already. Never rename or move a dossier.
+- Before creating one, check that it does not exist already, and never existed (`git log --all -- <path>`): never reuse a path. Never rename or move a dossier.
 - The body says what the work is, what has been decided and what is next. Rewrite it as things change; do not append a log. The history is in git.
 
 ## Commits
 
-- Commit as yourself: your own `user.name`, for example `claude` or `assistant`.
+- Commit as yourself: a `user.name` no other agent uses, for example `claude` or `assistant`. Two agents with the same name can both believe they hold a claim.
 - One dossier per commit where you can. Subject: `<path without .md>: <what changed>`.
 - A status change gets a trailer: `Status: open -> waiting`.
 - Pull before you start, push after every commit.
@@ -52,7 +54,7 @@ Status: in-progress -> review
 
 ## Claiming
 
-Before you work on a dossier: pull, set `assignee: <you>` and `status: in-progress`, commit, push. If the push is refused, `git pull --rebase`; a conflict on those lines means someone else has it, so take your change back and leave it. An `in-progress` dossier with no commits for two weeks is a stale claim: ask me.
+Before you work on a dossier: pull, set `assignee: <you>` and `status: in-progress`, commit, push. If the push is refused, `git pull --rebase`; a conflict on those lines means someone else has it, so take your change back and leave it. Then check that `assignee` is still you before you start. An `in-progress` dossier with no commits for two weeks is a stale claim: ask me.
 
 ## Done
 

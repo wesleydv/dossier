@@ -1,5 +1,5 @@
 #!/bin/sh
-# What needs attention in this store: overdue, follow-ups, review, triage, work in progress.
+# What needs attention in this store: overdue, follow-ups, review, triage, work in progress, the rest of the open work.
 # A convenience for the person, not part of the convention. POSIX sh and awk.
 # Usage: ./view [YYYY-MM-DD]   (the day to look from; default today)
 
@@ -35,7 +35,7 @@ find . -name '*.md' ! -path './.git/*' ! -path './hooks/*' | sed 's|^\./||' | so
 		shut[$2] { next }
 		{
 			path = $1; status = $2; title = $3; due = $4; fu = $5
-			item = sprintf("  %-30s %s", path, title)
+			item = sprintf("  %-30s %s", path, title); n0 = length(over follow wait review triage busy blocked) + ns
 			if (due != "" && due < today) over = over item "  (due " due ")\n"
 			else if (due != "") soon[++ns] = due "\t" item "  (due " due ")"
 			if (fu != "" && fu <= today) follow = follow item "  (waiting on " $6 ", since " fu ")\n"
@@ -44,6 +44,8 @@ find . -name '*.md' ! -path './.git/*' ! -path './hooks/*' | sed 's|^\./||' | so
 			if (status == "triage") triage = triage item "\n"
 			if (status == "in-progress") busy = busy item "  (" $7 ")\n"
 			if (status == "blocked") blocked = blocked item "  (by " $8 ")\n"
+			# Open work that no section above shows.
+			if (length(over follow wait review triage busy blocked) + ns == n0) rest = rest item "\n"
 		}
 		function show(head, body) { if (body != "") printf "%s\n%s\n", head, body }
 		END {
@@ -60,5 +62,7 @@ find . -name '*.md' ! -path './.git/*' ! -path './hooks/*' | sed 's|^\./||' | so
 				for (i = 2; i <= ns; i++) { x = soon[i]; for (j = i - 1; j >= 1 && soon[j] > x; j--) soon[j + 1] = soon[j]; soon[j + 1] = x }
 				print "Due"
 				for (i = 1; i <= ns; i++) { sub(/^[^\t]*\t/, "", soon[i]); print soon[i] }
+				if (rest != "") print ""
 			}
+			show("Open", rest)
 		}'

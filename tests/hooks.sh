@@ -43,6 +43,8 @@ t "status change, trailer" ok sh -c 'git commit -qm "call-plumber: wait" -m "Sta
 sed -i.bak 's/status: waiting/status: open/' call-plumber.md && rm call-plumber.md.bak
 t "status change, path trailer" ok sh -c 'git add call-plumber.md && git commit -qm "call-plumber: back" -m "Status: call-plumber.md waiting -> open"'
 t "malformed trailer" refused sh -c 'git commit -q --allow-empty -m "x" -m "Status: open"'
+t "delete, artifact folder left" refused sh -c 'git rm -q bids/harbor-museum.md && git commit -qm "bids/harbor-museum: done" -m "Status: review -> done"'
+git reset -q --hard
 t "delete without trailer" refused sh -c 'git rm -q -r bids/harbor-museum.md bids/harbor-museum && git commit -qm "bids/harbor-museum: done"'
 t "delete with trailer" ok sh -c 'git commit -qm "bids/harbor-museum: done" -m "Status: review -> done"'
 t "body edit, no status change" ok sh -c 'echo more >> renew-passport.md && git commit -qam "renew-passport: note"'
