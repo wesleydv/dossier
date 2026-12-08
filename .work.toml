@@ -1,0 +1,5 @@
+# dossier's config for `work` (agent-tools README, Configuration)
+requires = "0.2.1"
+
+# Public repo: refuse private names (agent-tools README, Denylist). The owner writes the list.
+denylist = "~/.config/agent-tools/denylist-public"
