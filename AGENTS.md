@@ -2,7 +2,7 @@
 
 dossier is a convention: one git repo of Markdown work items (todos and the artifacts they produce) that any AI agent can read and write. This repo holds the spec, the README on the way of working, an example store and an optional hook script. **No tool or binary in v1.**
 
-Read [docs/design.md](docs/design.md) first: the goal, the research behind it, decisions D1–D8 and the open questions. Don't reopen a decision without a new reason; say so if you have one.
+Read [docs/design.md](docs/design.md) first: the goal, the research behind it, decisions D1–D12 and the open questions. Don't reopen a decision without a new reason; say so if you have one.
 
 ## Layout
 
