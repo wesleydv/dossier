@@ -103,5 +103,4 @@ The shape agreed before writing; the finished text is [SPEC.md](../SPEC.md).
 
 ## Open questions
 
-- **Publishing:** where the public repo lives. Not published yet. (File or folder: D9. The spec's form: D10. License: D12.)
 - **Trailers for many dossiers in one commit:** v1 puts the path first (`Status: <path> a -> b`). Watch whether agents get this right or whether one dossier per commit should become the rule.

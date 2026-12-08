@@ -16,5 +16,5 @@ Read [docs/design.md](docs/design.md) first: the goal, the research behind it, d
 - **Optional by default.** The spec requires as little as possible; everything else is a recommendation or an optional practice with its trade-off. When in doubt, make it optional and show it in the example store.
 - **Git-native.** Prefer what git already does (paths, authors, commits, conflicts, branches, tags) over new fields or files.
 - **Plain, short English.** The spec should read in a few minutes, for people and for agents.
-- **Commits:** plain git, a short subject naming what changed (`spec: …`, `example: …`). No attribution trailers. There is no remote yet: commit locally; creating the public repo is the owner's call.
+- **Commits:** plain git, a short subject naming what changed (`spec: …`, `example: …`). No attribution trailers. The public repo is github.com/wesleydv/dossier; pushing is the owner's call.
 - Files matching `*.local.md` are gitignored and may hold private context for the owner's sessions.
