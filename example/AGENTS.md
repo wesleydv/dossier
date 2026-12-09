@@ -41,7 +41,7 @@ Refer to their files as `<repo>:<path>`.
 
 ## Commits
 
-- Commit as yourself: a `user.name` no other agent uses, for example `claude` or `assistant`. Two agents with the same name can both believe they hold a claim.
+- Commit as yourself: a `user.name` no other agent uses, for example `claude` or `assistant`. Two agents with the same name can both believe they hold a claim. Set it with `git config` only in a clone of your own; in a folder other agents share (one at a time: they share its index), pass it on each commit (`git -c user.name=claude -c user.email=claude@agents.invalid commit`).
 - One dossier per commit where you can. Subject: `<path without .md>: <what changed>`.
 - A status change gets a trailer: `Status: open -> waiting`.
 - Pull before you start, push after every commit.

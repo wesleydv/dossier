@@ -57,15 +57,28 @@ Each store says how it works in its own `AGENTS.md`: which statuses it uses, wha
 
 ## Start a store
 
+Ask your agent:
+
+> Set up a dossier store for me, following https://github.com/wesleydv/dossier/blob/main/docs/setup.md
+
+It asks where the store should live, what name to commit under and how you want to work. Then it creates the store. If an agent runs on another machine, it helps you set up a private remote with access for each agent.
+
+Or by hand:
+
 ```sh
-cp -R example ~/work
-cd ~/work
-git init
-git config core.hooksPath hooks   # optional: checks each commit against the spec
+test ! -e ~/work &&                  # a new folder, so nothing else gets committed
+cp -R example ~/work && cd ~/work
+```
+
+If that fails, stop: `~/work` already exists. Otherwise check with `pwd` that you are in the new store, then delete the example dossiers and edit `AGENTS.md` to your own choices (and the settings at the top of `hooks/pre-commit` and `view` to match). Then:
+
+```sh
+git init -b main &&
+git config core.hooksPath hooks &&   # optional: checks each commit against the spec
 git add -A && git commit -m "Start my dossier store"
 ```
 
-Then edit `AGENTS.md` to your own choices, delete the example dossiers, and give your agent the repo: a path on your machine, or a private remote that a cloud agent can clone.
+Give your agent the repo: a path on your machine, or a private remote that a cloud agent can clone ([docs/setup.md](docs/setup.md) covers access).
 
 `./view` shows what is due, waiting, in review, in triage and otherwise still open.
 

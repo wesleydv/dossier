@@ -7,6 +7,7 @@ Read [docs/design.md](docs/design.md) first: the goal, the research behind it, d
 ## Layout
 
 - `SPEC.md`: the spec (version 1). `README.md`: the way of working and the name.
+- `docs/setup.md`: setup steps an agent follows when the owner points it there (linked from the README by its public URL).
 - `example/`: a store to copy, with an opinionated `AGENTS.md`, invented dossiers, `hooks/` and `view` (POSIX sh and awk).
 - `tests/hooks.sh`: tests for the example hooks. Run `tests/hooks.sh sh` and `tests/hooks.sh dash` after changing a hook.
 
