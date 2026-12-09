@@ -1,8 +1,41 @@
 # dossier
 
-Keep all your work in one git repo of Markdown files that any AI agent can read and write. Your todos and the things they produce (a proposal, a draft, a CV) sit together in a repo you own, so you can switch agents without losing your work.
+**Don't let your AI agent own your work.**
 
-dossier is a way of working, not software. There is a short [spec](SPEC.md), this page, and an [example store](example/) to copy. Nothing to install: an agent needs git and nothing else.
+Your todos, your drafts, the way you like things done: keep them in a git repo you own, in plain Markdown. Any agent can work in it. None can keep it.
+
+## Your agent is becoming hard to leave
+
+Your tasks, drafts and habits pile up inside it, in its format, on its server. When a better one comes out, or yours raises its price or shuts down, leaving means starting over. So you stay.
+
+## Keep the work, swap the agent
+
+A dossier store is a git repo of Markdown files: one file per piece of work, on your laptop, your server or any git host. Your agents read and write it. You own it.
+
+- **Leave any day.** Point a new agent at the repo. It carries on. Nothing to export.
+- **Your rules come along.** How you work lives in the store's `AGENTS.md`, not in an agent's memory. A new agent follows it from day one.
+- **Plain files, forever.** Markdown in git. Readable with no agent, no app, no account, in twenty years.
+- **Many agents, one store.** One files leads from your email, another drafts the replies. Git keeps them from taking the same job.
+- **Every change on record.** Who did what, when. Undo anything.
+- **Nothing in between.** No app, no server, no install. Not even a dossier product to get locked into.
+
+Bonus: "what's still open?" finally has one answer, with each task's results (the proposal, the CV) right beside it.
+
+dossier is a way of working, not software: a short [spec](SPEC.md), this page, and an [example store](example/) to copy.
+
+### Who it is for
+
+Anyone with AI agents doing real work for them, alone or in a small business, who wants that work to stay theirs.
+
+Not a team issue tracker. Not a reminder app: a due date shows up when you or an agent looks. And owning the store doesn't hide your work from your agents: they see what they work on. What you own is the copy that counts.
+
+## What it looks like
+
+- You tell your agent "remind me to call the plumber before Friday". It writes `call-plumber.md` with a `due` date and commits it.
+- An agent going through your email finds a request for a quote. It files `bids/harbor-museum.md` with `status: triage`, because you have not accepted it yet.
+- You accept it. The agent drafts a proposal in `bids/harbor-museum/proposal.md` and sets `status: review`.
+- You read it, change a line, and say it can go. The agent tags the commit that went out `sent/harbor-museum`, so you can always find exactly what you sent, then closes the dossier by deleting it: gone from the list, still in the history.
+- Next year you move to another agent. You point it at the repo. It reads `AGENTS.md` and carries on.
 
 ## Get started
 
@@ -29,15 +62,9 @@ Talk to your agent as usual. It keeps the work in the store.
   My work is in the dossier store at <path or git URL>. Read its AGENTS.md first and follow it.
   ```
 
-## Why
-
-Agents keep work in their own places: a task database here, a memory file there, a scratch folder that disappears when the task closes. "What is still open?" has no single answer, and when you move to another agent your work stays behind.
-
-A dossier store puts it in one place, in the plainest format there is: Markdown files in git. Every agent can read it, every change has an author and a date, and the repo is yours.
-
 ## How it works
 
-One dossier is one Markdown file with a little frontmatter:
+A **store** is your git repo. A **dossier** is one piece of work in it, a Markdown file with a little frontmatter:
 
 ```markdown
 ---
@@ -50,7 +77,7 @@ follow_up: 2026-12-15
 Photos are done. They will call to book an appointment; bring the old passport.
 ```
 
-When it produces something, its files go in a folder with the same name next to it:
+When it produces something (an **artifact**), its files go in a folder with the same name next to it:
 
 ```
 bids/harbor-museum.md          the dossier
@@ -67,14 +94,6 @@ The rest is git:
 - **The only thing that goes out is the git remote.** No server, no API, nothing new to secure.
 
 Each store says how it works in its own `AGENTS.md`: which statuses it uses, what happens to done dossiers, whether reviews go on a branch. An agent reads that first. That is how the spec can stay small and optional while each store stays predictable.
-
-## A day with a dossier store
-
-- You tell your agent "remind me to call the plumber before Friday". It writes `call-plumber.md` with a `due` date and commits it. Nothing rings on Friday: the date shows up when an agent or `./view` looks.
-- An agent going through your email finds a request for a quote. It files `bids/harbor-museum.md` with `status: triage`, because you have not accepted it yet.
-- You accept it. The agent drafts a proposal in `bids/harbor-museum/proposal.md` and sets `status: review`.
-- You read it, change a line, and say it can go. The agent tags the commit that went out `sent/harbor-museum`, then closes the dossier by deleting it: gone from the tree, still in the history.
-- Next year you move to another agent. You point it at the repo. It reads `AGENTS.md` and carries on.
 
 ## Set up by hand
 

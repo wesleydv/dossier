@@ -6,7 +6,11 @@ Where the design stands and why. Written 2026-12-08 from a design conversation a
 
 One place for all of someone's work, wherever it comes from, that any AI agent can read and write. "Work" covers todos and the things they produce: a proposal, a draft, a CV, anything that still needs doing or reviewing. A todo and a proposal are the same thing at different stages.
 
-It is **a way of working, not software**: a short spec for a git repo of Markdown work items, optional by default, with an opinionated example. Its main value for someone using an agent such as Hermes, OpenClaw, ChatGPT dots or Meta Muse: their work sits in a repo they own, so they can switch agents later without losing it.
+It is **a way of working, not software**: a short spec for a git repo of Markdown work items, optional by default, with an opinionated example.
+
+**Its main value is ownership: no personal lock-in.** An agent such as Hermes, OpenClaw, ChatGPT dots or Meta Muse gathers someone's open work, drafts and way of working in its own stores and formats (see Research), so the longer they use it, the harder it is to leave. With dossier the work, and the rules for working on it (the store's `AGENTS.md`), sit in a repo the person owns, in the plainest format there is. Agents become replaceable: switch to a better one, run several side by side, or drop one that changes its price or shuts down, without losing anything. One answer to "what is open?" follows from that; it is a consequence, not the pitch.
+
+This is also why dossier is not a product itself (D2, D7): a tool, a server or a hosted service would be one more thing to be locked into.
 
 ## The name
 
@@ -67,6 +71,10 @@ Settled 2026-12-09, while writing version 1:
 - **D10. The spec's form:** one `SPEC.md` with a version number; a store states it in its `AGENTS.md` as `dossier spec: 1`. The example store is `example/`, copied out to start a store; its hooks live in `hooks/`.
 - **D11. Statuses have categories:** `done` and `canceled` are closed, everything else is open; a store with other words says which are closed (after GitLab, see Research).
 - **D12. License: MIT.**
+
+Settled 2026-12-09, while reviewing the README:
+
+- **D13. The pitch is ownership.** The README leads with personal lock-in (your agent is becoming hard to leave) and owning your work; "one list of what is open" and artifacts beside their todo come after, as consequences. It also says what ownership does not give: an agent still sees what it works on.
 
 **Rejected, and why:**
 - A separate task database or app (Hermes, OpenClaw): spreads work over stores, no diffable history.
