@@ -49,7 +49,7 @@ Give your agent this prompt:
 Set up a dossier store for me, following https://github.com/wesleydv/dossier/blob/main/docs/setup.md
 ```
 
-It asks you three things: where the store should live, what name it commits under, and how you want to work (which statuses, what needs your review). Then it creates the store. If an agent runs on another machine, such as a cloud agent, it also helps you set up a private git remote and access for that agent.
+It asks where the store should live, what name it commits under and which statuses you use. Then it creates the store and checks that it really works. If an agent runs on another machine, such as a cloud agent, it also helps you set up a private git remote and access for that agent. Last, it asks how you want to use the store day to day (what goes in, what needs your review) and writes that into the store's `AGENTS.md`.
 
 Prefer to do it yourself? See [Set up by hand](#set-up-by-hand).
 

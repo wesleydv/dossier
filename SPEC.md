@@ -95,5 +95,5 @@ Each store picks its own and says so in its `AGENTS.md`.
 - **Review on a branch.** The agent works on `review/<name>`; merging approves, deleting the branch rejects. Clean, and the diff is the review; more git work than a `review` status on the main branch.
 - **A tag on what was sent:** `sent/<name>` on the commit that went out, so "exactly what I sent" can always be found.
 - **Git LFS** for large artifacts. Keeps clones small; every agent needs LFS installed.
-- **Hooks** via `git config core.hooksPath hooks`: a pre-commit check of this spec and a commit-msg check of the trailers, in POSIX shell, kept in the store. Nothing to install; advisory, since an agent can skip them. [example/hooks/](example/hooks/) has both.
+- **Hooks** via `git config core.hooksPath hooks`: a pre-commit check of this spec and a commit-msg check of the trailers, in POSIX shell, kept in the store. Nothing to install; advisory, since an agent can skip them and some environments turn hooks off. A refused bad commit shows they run. [example/hooks/](example/hooks/) has both.
 - **A view script** for the person: what is due, waiting or in review. A convenience, not part of the convention. [example/view](example/view) is one.

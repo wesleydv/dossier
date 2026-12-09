@@ -4,6 +4,12 @@ dossier spec: 1
 
 This repo holds all of my work as dossiers: one Markdown file per piece of work, its artifacts in a folder with the same name beside it. Read this file before you change anything. Where it is silent, the spec applies.
 
+## What goes here
+
+- All my todos, whichever agent or chat they come from: file them here, not in your own task list or memory.
+- What a dossier produces (drafts, proposals, notes) goes in its artifact folder, not in your own files.
+- Not here: code (it stays in its own repo, see Other repos), and passwords, keys or tokens.
+
 ## Layout
 
 - Dossiers sit at the root, or in a folder per area: `home/`, `bids/`. An area folder never has a `.md` file of the same name beside it.
@@ -12,7 +18,7 @@ This repo holds all of my work as dossiers: one Markdown file per piece of work,
 
 ## Statuses
 
-`triage`, `open`, `in-progress`, `review`, `waiting`, `blocked`, `done`, `canceled`; `done` and `canceled` are closed.
+`triage`, `open`, `in-progress`, `review`, `waiting`, `blocked`, `done`, `canceled`; `done` and `canceled` are closed. When this list changes, change `STATUSES` in `hooks/pre-commit` and `CLOSED` in `view` with it.
 
 - Anything you file on your own (from email, a chat, a meeting) starts in `triage`. Only I move it out of triage.
 - `waiting` needs `waiting_on` and a `follow_up` date. On or after that date, tell me or chase it.
@@ -44,7 +50,7 @@ Refer to their files as `<repo>:<path>`.
 - Commit as yourself: a `user.name` no other agent uses, for example `claude` or `assistant`. Two agents with the same name can both believe they hold a claim. Set it with `git config` only in a clone of your own; in a folder other agents share (one at a time: they share its index), pass it on each commit (`git -c user.name=claude -c user.email=claude@agents.invalid commit`).
 - One dossier per commit where you can. Subject: `<path without .md>: <what changed>`.
 - A status change gets a trailer: `Status: open -> waiting`.
-- Pull before you start, push after every commit.
+- With a remote (`git remote` prints one): pull before you start, push after every commit. Without one, the commit is all there is.
 
 ```
 bids/harbor-museum: draft proposal for review
@@ -54,7 +60,7 @@ Status: in-progress -> review
 
 ## Claiming
 
-Before you work on a dossier: pull, set `assignee: <you>` and `status: in-progress`, commit, push. If the push is refused, `git pull --rebase`; a conflict on those lines means someone else has it, so take your change back and leave it. Then check that `assignee` is still you before you start. A dossier `in-progress` under someone else's name is theirs: do not change it. An `in-progress` dossier with no commits for two weeks is a stale claim: ask me.
+Before you work on a dossier: pull, set `assignee: <you>` and `status: in-progress`, commit, push. With no remote, the commit is the claim. If the push is refused, `git pull --rebase`; a conflict on those lines means someone else has it, so take your change back and leave it. Then check that `assignee` is still you before you start. A dossier `in-progress` under someone else's name is theirs: do not change it. An `in-progress` dossier with no commits for two weeks is a stale claim: ask me.
 
 ## Done
 
@@ -69,7 +75,7 @@ History keeps them: `git log --all -- renew-passport.md` finds one again.
 
 ## Sending
 
-When something goes out (a proposal, an application), tag the commit that holds the version that went out: `git tag sent/<name>`, and push the tag.
+When something goes out (a proposal, an application), tag the commit that holds the version that went out: `git tag sent/<name>`, and push the tag when there is a remote.
 
 ## Reviews
 
@@ -77,4 +83,4 @@ Reviews use the `review` status on `main`, not branches. Put what I should look 
 
 ## Hooks
 
-`git config core.hooksPath hooks` turns on two checks: `hooks/pre-commit` checks the dossiers against the spec, `hooks/commit-msg` checks the status trailers. Do not skip them with `--no-verify`.
+`git config core.hooksPath hooks` turns on two checks: `hooks/pre-commit` checks the dossiers against the spec, `hooks/commit-msg` checks the status trailers. Do not skip them with `--no-verify`. If they don't run where you are (`git config --get core.hooksPath` does not print `hooks`, or a dossier with no title gets committed), tell me: your commits are not being checked.

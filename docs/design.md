@@ -76,6 +76,12 @@ Settled 2026-12-09, while reviewing the README:
 
 - **D13. The pitch is ownership.** The README leads with personal lock-in (your agent is becoming hard to leave) and owning your work; "one list of what is open" and artifacts beside their todo come after, as consequences. It also says what ownership does not give: an agent still sees what it works on.
 
+Settled 2026-12-09, after an agent set up a store in a restricted cloud environment (SSH reset, hooks turned off, scripts flagged):
+
+- **D14. Setup proves each step by its effect.** A config that "worked" may be stripped and a configured hook may never run, so `docs/setup.md` checks results: a bad commit is refused, the remote has `HEAD`, the executable bits survive. It also lists the example's executables up front for review, gives an order of credential routes with troubleshooting, and ends by agreeing day-to-day use with the owner. Not a setup script: it would be one more executable to trust, in exactly the environments that flag them (D2).
+- **D15. A snapshot upload is not a remote.** A connector that uploads files loses history and executable bits and gives no claims; setup must not report it as done.
+- **D16. Agent memory holds the pointer and the access, not the rules.** Where the store is and how this machine reaches it go in an agent's memory; how the owner works goes in the store's `AGENTS.md` (D4). The example's `AGENTS.md` says "with a remote" where it pulls and pushes, so adding a remote later needs no edit.
+
 **Rejected, and why:**
 - A separate task database or app (Hermes, OpenClaw): spreads work over stores, no diffable history.
 - Adopting Backlog.md: a tool for code repos, not a convention.
