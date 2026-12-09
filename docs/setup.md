@@ -5,7 +5,7 @@ These steps are for an agent setting up a store for its owner; a person can foll
 Three rules hold throughout:
 
 - **Prove each step by its effect, not by its exit code.** A `git config` that "worked" can be stripped by the environment, and a hook that is configured may never run. Each step below says how to check it.
-- **Never work around a safety check** of your environment (a warning about running downloaded code, a blocked port, a disabled hook). Stop, say what it blocked, and ask the owner.
+- **Use only routes the environment and the owner allow.** SSH on port 443 and the environment's own proxy are routes it offers; turning off a check, getting around a scan or tunnelling past a block is not. When the environment flags or blocks something (a downloaded script, a port, a hook), or the proxy, the git host or the owner says no, stop, say what happened, and ask the owner.
 - **A private key or token never goes into chat, a dossier, a commit or a remote URL.**
 
 ## 0. Look at the environment
@@ -43,7 +43,7 @@ git -C "$src" rev-parse HEAD &&                 # tell the owner which version y
 find "$src/example" -type f -perm -u+x          # the executables: expect exactly three
 ```
 
-The three are `hooks/pre-commit` and `hooks/commit-msg`, which git runs on each commit once hooks are turned on (they check dossiers and status trailers and refuse a bad commit), and `view`, which lists open work. They are POSIX sh and awk, under 300 lines together; they read the repo and print, and write nothing and use no network. **Read them before you run them,** and tell the owner what they are. If your environment flags them, stop and ask the owner; it is their call. The store works without them: leave `hooks/` and `view` out if the owner prefers.
+The three are `hooks/pre-commit` and `hooks/commit-msg`, which git runs on each commit once hooks are turned on (they check dossiers and status trailers and refuse a bad commit), and `view`, which lists open work. They are POSIX sh and awk, under 300 lines together; they read the repo and print, and write nothing and use no network. **Read them before you run them,** and tell the owner what they are. If your environment flags them, stop and ask the owner; it is their call. The store works without them: leave `hooks/` and `view` out if the owner prefers. Then skip every line below that names them: the `STATUSES` and `CLOSED` check, `core.hooksPath`, the executable-bit checks, `./view`, and the lines marked `# hooks` in step 5.
 
 Set `store` to the folder the owner chose. The `test` stops the setup if it already exists: copying into an existing folder nests the example inside it, and in an existing repo `git add -A` would commit unrelated files.
 
@@ -59,7 +59,7 @@ git init -b main
 Then fit the copy to the owner:
 
 - Delete the example dossiers and their folders. Keep `AGENTS.md`, `README.md`, `hooks/` and `view`.
-- Rewrite `AGENTS.md` with the owner's choices, and drop the example rows under "Other repos".
+- Rewrite `AGENTS.md` with the owner's choices so far, and drop the example rows under "Other repos". Its "What goes here" keeps the example's default (all todos and their artifacts) until step 6; if setup stops before then, tell the owner that default is in place.
 - Make the tooling match `AGENTS.md`: `STATUSES` and `ARCHIVE` at the top of `hooks/pre-commit`, and `CLOSED` at the top of `view`. Leave `STATUSES` empty to accept any status.
 
 The example's `AGENTS.md` says "with a remote" where it pulls and pushes, so it needs no change when a remote is added later. Check the fit:
@@ -147,21 +147,22 @@ Ask the owner to confirm the repository is private, or check it yourself (on Git
 
    ```sh
    me="<your name>"
+   o=open; d=done      # an open and a closed status of this store, from its AGENTS.md
    c() { git -c user.name="$me" -c user.email="$me@agents.invalid" commit -q "$@"; }
-   f="setup-check-$me.md"
-   git config --get core.hooksPath                    # must print: hooks
-   printf -- '---\nstatus: open\n---\n' > "$f" && git add "$f"
-   if c -m "${f%.md}: no title"; then echo "FAIL: pre-commit did not run"; git reset -q --soft HEAD~1
-   else echo "ok: pre-commit refused a dossier with no title"; fi
-   printf -- '---\ntitle: Check the store setup\nstatus: open\n---\n' > "$f" && git add "$f" && c -m "${f%.md}: file"
+   f="setup-check-$me-$(date +%Y%m%d%H%M%S).md"       # a new path each run: a deleted path is never reused
+   git config --get core.hooksPath                                                   # hooks: must print "hooks"
+   printf -- '---\nstatus: %s\n---\n' "$o" > "$f" && git add "$f"                   # hooks
+   if c -m "${f%.md}: no title"; then echo "FAIL: pre-commit did not run"; git reset -q --soft HEAD~1   # hooks
+   else echo "ok: pre-commit refused a dossier with no title"; fi                    # hooks
+   printf -- '---\ntitle: Check the store setup\nstatus: %s\n---\n' "$o" > "$f" && git add "$f" && c -m "${f%.md}: file"
    ./view | grep -q "$f" && echo "ok: ./view lists it"
    git rm -q "$f"
-   if c -m "${f%.md}: close"; then echo "FAIL: commit-msg did not run"; git reset -q --soft HEAD~1
-   else echo "ok: commit-msg refused a close with no trailer"; fi
-   c -m "${f%.md}: done" -m "Status: open -> done" && echo "ok: closed"
+   if c -m "${f%.md}: close"; then echo "FAIL: commit-msg did not run"; git reset -q --soft HEAD~1      # hooks
+   else echo "ok: commit-msg refused a close with no trailer"; fi                    # hooks
+   c -m "${f%.md}: $d" -m "Status: $o -> $d" && echo "ok: closed"
    ```
 
-   The two refusals print the hooks' own messages; that is expected. A `FAIL` means your commits are not checked: see [Hooks don't run](#hooks-dont-run). Leave out the hook lines if the store has no `hooks/`.
+   The two refusals print the hooks' own messages; that is expected. A `FAIL` means your commits are not checked: see [Hooks don't run](#hooks-dont-run).
 5. **With a remote:** a clone only proves read access. Push, and check what the remote has:
 
    ```sh
@@ -188,7 +189,7 @@ A working store is not yet a way of working. Once the checks pass, ask the owner
 - **Done and sent:** confirm what happens to done dossiers, and whether what goes out is tagged.
 - **Seeing it:** do they ask you, run `./view`, or want a summary at a set time?
 
-Write the answers into the store's `AGENTS.md`, commit and push: every agent reads it, so the owner never has to repeat them. In your own standing memory or instructions, keep only what is about you: where the store is, to read its `AGENTS.md` first, and how this machine reaches the remote. Not the rules themselves: a copy in one agent drifts from the store and ties the owner to that agent.
+Write the answers into the store's `AGENTS.md`, rewriting "What goes here" if they chose something narrower than the default, then commit and push: every agent reads it, so the owner never has to repeat them. In your own standing memory or instructions, keep only what is about you: where the store is, to read its `AGENTS.md` first, and how this machine reaches the remote. Not the rules themselves: a copy in one agent drifts from the store and ties the owner to that agent.
 
 ## Troubleshooting
 
@@ -204,7 +205,7 @@ env | grep '^GIT_CONFIG'    # names and values of config forced by the environme
 - **Nothing printed** after `git config core.hooksPath hooks`: the environment strips local git config. Set it again and check in a new shell; if it does not stay, it cannot be fixed from inside the store.
 - **A value from `command line` or the environment** (often `/dev/null`): the environment turns hooks off on purpose. Don't work around it.
 
-Either way, tell the owner that commits from this agent are not hook-checked, and ask whether you should run the checks by hand before each commit (`hooks/pre-commit` checks what is staged; `hooks/commit-msg <file>` checks a message in a file). Agents elsewhere still run the hooks.
+Either way, tell the owner that commits from this agent are not hook-checked. If the environment lets you run the store's scripts (step 2), ask whether you should run the checks by hand before each commit (`hooks/pre-commit` checks what is staged; `hooks/commit-msg <file>` checks a message in a file). If it blocks the scripts too, don't. Agents elsewhere still run the hooks.
 
 ### SSH is blocked
 
@@ -215,15 +216,17 @@ Either way, tell the owner that commits from this agent are not hook-checked, an
    ```
 
    The remote URL is then `ssh://git@ssh.github.com:443/OWNER/REPO.git`.
-2. **Through the HTTPS proxy.** If step 0 found a proxy variable, direct connections are probably blocked, even on 443. Tunnel SSH through the proxy with a `ProxyCommand` that opens a CONNECT tunnel:
+2. **Through the environment's HTTPS proxy.** If step 0 found a proxy variable, direct connections are probably blocked, even on 443. Ask the proxy for a CONNECT tunnel with a `ProxyCommand`, without printing the variable:
 
    ```sh
-   proxy="host:port"   # from the proxy variable, without any user:password@
+   p=${HTTPS_PROXY:-$https_proxy}
+   case $p in *@*) echo "the proxy needs a password: use HTTPS (step 3)" ;; esac
+   proxy=$(printf '%s' "$p" | sed 's|^[a-z]*://||; s|^.*@||; s|/.*$||')   # host:port only
    ssh -i ~/.ssh/dossier_ed25519 -o IdentitiesOnly=yes \
      -o ProxyCommand="nc -X connect -x $proxy %h %p" -p 443 -T git@ssh.github.com
    ```
 
-   `nc -X` is OpenBSD netcat (macOS, `netcat-openbsd` on Debian); `socat`, `corkscrew` or `connect-proxy` do the same. If the proxy needs a password, use a tool that takes one (socat's `proxyauth=`), and keep it out of the store.
+   `nc -X` is OpenBSD netcat (macOS, `netcat-openbsd` on Debian); `socat`, `corkscrew` or `connect-proxy` do the same. If the proxy needs a password, don't copy it into a command, a config or a file: use HTTPS instead, where git reads the proxy variable itself. If the proxy refuses the tunnel (a `403`, `CONNECT … failed`, or the connection closes), it does not allow SSH: stop there.
 3. **Still blocked:** use HTTPS with a token, which goes through the proxy like any web request.
 
 ### Host keys

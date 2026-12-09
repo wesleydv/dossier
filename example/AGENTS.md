@@ -60,7 +60,7 @@ Status: in-progress -> review
 
 ## Claiming
 
-Before you work on a dossier: pull, set `assignee: <you>` and `status: in-progress`, commit, push. With no remote, the commit is the claim. If the push is refused, `git pull --rebase`; a conflict on those lines means someone else has it, so take your change back and leave it. Then check that `assignee` is still you before you start. A dossier `in-progress` under someone else's name is theirs: do not change it. An `in-progress` dossier with no commits for two weeks is a stale claim: ask me.
+Before you work on a dossier, set `assignee: <you>` and `status: in-progress` and commit; with a remote, pull first and push straight after. With no remote, the commit is the claim. If the push is refused, `git pull --rebase`; a conflict on those lines means someone else has it, so take your change back and leave it. Then check that `assignee` is still you before you start. A dossier `in-progress` under someone else's name is theirs: do not change it. An `in-progress` dossier with no commits for two weeks is a stale claim: ask me.
 
 ## Done
 
