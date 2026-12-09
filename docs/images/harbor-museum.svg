@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="340" viewBox="0 0 840 340" role="img" aria-labelledby="title description">
+  <title id="title">The Harbor Museum dossier</title>
+  <desc id="description">Repository browser on main. In bids/, the selected harbor-museum.md sits beside harbor-museum/, expanded to show cv.md and proposal.md. The facing illustration shows the same dossier as a case folder in review.</desc>
+  <rect width="840" height="340" rx="14" fill="#f3f1e8"/>
+  <defs>
+    <path id="folder" d="M1 3h6l2 2h7v10H1Z" fill="#dcbf88" stroke="#766343" stroke-linejoin="round"/>
+    <path id="file" d="M3 1h7l4 4v11H3Z M10 1v5h4" fill="#fffdf5" stroke="#64736c" stroke-linejoin="round"/>
+  </defs>
+  <rect x="10" y="10" width="820" height="320" rx="8" fill="#fcfbf7" stroke="#bcc6bf"/>
+  <path d="M10 58h820 M290 58v272" stroke="#bcc6bf"/>
+  <g font-family="sans-serif" fill="#253f36">
+    <text x="28" y="41" font-size="21" font-weight="bold">dossier store</text>
+    <g transform="translate(24 0)">
+    <rect x="158" y="21" width="78" height="28" rx="6" fill="#ecf1ea" stroke="#bcc6bf"/>
+    <g fill="#ecf1ea" stroke="#42675c" stroke-width="1.5">
+      <path d="M172 29v13 M172 38q8 0 8-7" fill="none"/>
+      <circle cx="172" cy="29" r="2"/><circle cx="172" cy="42" r="2"/><circle cx="180" cy="30" r="2"/>
+    </g>
+    <text x="188" y="41" font-size="16">main</text>
+    </g>
+    <text x="312" y="90" font-family="monospace" font-size="18">bids / <tspan font-weight="bold">harbor-museum.md</tspan></text>
+  </g>
+  <rect x="19" y="203" width="261" height="30" rx="4" fill="#dcebe1"/>
+  <rect x="19" y="207" width="3" height="22" rx="1.5" fill="#42675c"/>
+  <g fill="none" stroke="#c3cbc3">
+    <path d="M39 98v120h12 M39 119h12 M64 133v51h12 M64 152h12"/>
+  </g>
+  <g fill="#52625c">
+    <path d="m23 84 8 0-4 5Z M48 116h8l-4 5Z M24 245l5 4-5 4Z"/>
+  </g>
+  <g font-family="monospace" font-size="17" fill="#253f36">
+    <use href="#folder" x="35" y="78"/><text x="60" y="92">bids</text>
+    <use href="#folder" x="60" y="110"/><text x="85" y="124">harbor-museum</text>
+    <use href="#file" x="83" y="142"/><text x="108" y="156">cv.md</text>
+    <use href="#file" x="83" y="174"/><text x="108" y="188">proposal.md</text>
+    <use href="#file" x="60" y="208"/><text x="85" y="223" font-weight="bold">harbor-museum.md</text>
+    <use href="#folder" x="35" y="240"/><text x="60" y="254">home</text>
+    <use href="#file" x="35" y="272"/><text x="60" y="286">AGENTS.md</text>
+    <use href="#file" x="35" y="304"/><text x="60" y="318">call-plumber.md</text>
+  </g>
+  <g transform="translate(282 93) scale(.66)">
+  <!-- The two leaves meet at the crease. -->
+  <path d="M66 70 Q66 61 76 61 H104 L115 43 H223 L235 61 H405 L419 69 L433 61 H758 Q770 61 770 74 L780 285 Q780 296 769 297 L433 306 L419 300 L405 306 L66 297 Q54 296 55 285Z" fill="#dec391" stroke="#68583d" stroke-width="2"/>
+  <path d="M407 70 L406 297 M429 71 L432 297" fill="none" stroke="#ac8b5a" stroke-width="2"/>
+  <g transform="rotate(1 242 178)">
+    <path d="M83 76 H392 V283 H83Z" fill="#fffcf2" stroke="#9e9179" stroke-width="1.5"/>
+    <text x="103" y="106" fill="#334e49" font-family="monospace" font-size="17">harbor-museum.md</text>
+    <path d="M103 118 H371" stroke="#acb6a9"/>
+    <text x="101" y="159" fill="#213f39" font-family="Georgia, serif" font-size="35">Harbor Museum</text>
+    <text x="104" y="183" fill="#52625c" font-family="sans-serif" font-size="17">Website bid</text>
+    <!-- A small harbor vignette, drawn like a woodcut on the cover. -->
+    <g fill="#31574e" transform="translate(103 201)">
+      <path d="M0 49 Q15 41 28 44 L37 37 H63 L76 45 L103 48 Q74 54 48 50 Q26 47 0 52Z"/>
+      <path d="M40 39 L45 12 H56 L61 39Z M42 9 L50 2 L59 9Z"/>
+      <path d="M45 10 V15 H56 V10 M41 16 H60" fill="none" stroke="#31574e" stroke-width="2"/>
+      <path d="M6 57 Q18 53 31 56 T58 57 M71 56 Q85 53 99 56" fill="none" stroke="#31574e" stroke-width="2"/>
+      <path d="M45 25 L56 21 L57 25 L44 30Z" fill="#fffcf2"/>
+    </g>
+    <g transform="rotate(-5 310 242)">
+      <rect x="248" y="226" width="123" height="30" rx="3" fill="none" stroke="#964b35" stroke-width="2"/>
+      <text x="309" y="247" text-anchor="middle" fill="#87402d" font-family="monospace" font-size="17">IN REVIEW</text>
+    </g>
+  </g>
+  <g font-family="monospace" font-size="20" fill="#294b42">
+    <g transform="rotate(4 623 154)">
+      <rect x="529" y="40" width="199" height="202" fill="#f6f1e1" stroke="#8d8776" stroke-width="1.5"/>
+      <text x="550" y="72">cv.md</text>
+      <path d="M550 86 H703 M550 99 H659" stroke="#abb0a0" stroke-width="2"/>
+    </g>
+    <g transform="rotate(-4 583 166)">
+      <rect x="459" y="91" width="230" height="164" fill="#fffdf4" stroke="#8d8776" stroke-width="1.5"/>
+      <text x="480" y="128">proposal.md</text>
+      <path d="M480 143 H663 M480 156 H631 M480 169 H652" stroke="#adb8aa" stroke-width="2"/>
+    </g>
+  </g>
+  <path d="M437 189 L508 189 Q517 189 524 183 L544 167 H759 L766 284 L437 293Z" fill="#42675c" stroke="#294a41" stroke-width="2"/>
+  <path d="M446 201 V283 L755 275" fill="none" stroke="#c1cbb4" stroke-dasharray="4 4"/>
+  <rect x="468" y="213" width="195" height="40" rx="2" fill="#f5eedb"/>
+  <text x="483" y="240" fill="#294a41" font-family="monospace" font-size="20">harbor-museum/</text>
+  </g>
+</svg>

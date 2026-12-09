@@ -4,6 +4,10 @@
 
 Your todos, your drafts, the way you like things done: keep them in a git repo you own, in plain Markdown. Any agent can work in it. None can keep it.
 
+[![Repository tree with bids/ expanded: harbor-museum.md sits beside the harbor-museum/ folder containing cv.md and proposal.md. The same bid appears as an open case folder stamped “In review.”](docs/images/harbor-museum.svg)](example/bids/harbor-museum.md)
+
+*One agent drafted the proposal. Another can pick up the review.*
+
 ## Your agent is becoming hard to leave
 
 Your tasks, drafts and habits pile up inside it, in its format, on its server. When a better one comes out, or yours raises its price or shuts down, leaving means starting over. So you stay.
